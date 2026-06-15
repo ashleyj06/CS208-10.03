@@ -1,29 +1,38 @@
+body{
+  font-family: Arial,sans-serif;
+}
 h1{
-  border-color: #d3e644;
+  border-color: #088d61;
   border-style: dashed;
+  margin-top:0;
 }
 
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-bottom: 20px;
+#todo-container{
+  width: 250px;
+  background-color: #eeeeee;
+  padding:10px;
 }
 
-th, td {
-  padding: 12px 15px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+ol{
+  padding-left: 25px;
+}
+li{
+  margin: 10px 0;
 }
 
-th {
-  background-color: #f2f2f2;
-  font-weight: bold;
+.task-text{
+  margin-right: 10px;
 }
 
-tbody tr:nth-child(even) {
-  background-color: #f9f9f9;
+.done-btn{
+  float: right;
+  border: none;
+  background: transparent;
+  color: gray;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-tbody tr:hover {
-  background-color: #e9e9e9;
+.done-btn:hover{
+  color: black;
 }

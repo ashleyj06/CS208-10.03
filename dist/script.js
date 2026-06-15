@@ -1,56 +1,51 @@
-// This is a simple JavaScript file that adds interactivity to the HTML page
-// It defines a function to show an alert when a link is clicked
-function sayHello() {
-    alert("Hello, world from javascript!");
-}
-// This function will be called when the link is clicked
-// It shows an alert with a message
-// Ensure the DOM is fully loaded before attaching the event listener
-document.addEventListener("DOMContentLoaded", function() {
-    const link = document.getElementById("hello-link");
-    if (!link) {
-        console.error("Link with ID 'hello-link' not found.");
-        return;
-    }
-    link.addEventListener("click", function(event) {
-        event.preventDefault(); // Prevent the default link behavior
-        sayHello();
-    });
-});
+window.addEventListener("DOMContentLoaded", domLoaded);
 
-async function getRandomJoke() {
-    return fetch('https://icanhazdadjoke.com/', {
-        headers: {
-            'Accept': 'text/plain'
+function domLoaded(){
+    document.getElementById("add-btn").addEventListener("click", addBtnClick);
+
+    document.getElementById("task-input").addEventListener("keyup", function(event){
+        if(event.key == "Enter"){
+            addBtnClick();
         }
-    })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        return response.text();
-    })
-    .catch(error => {
-        console.error('There was a problem fetching the joke:', error);
-        return "Failed to fetch a joke. Please try again later.";
     });
+
+    const buttons = document.querySelectorAll(".done-btn");
+
+    for(let i = 0; i < buttons.length; i++){
+        buttons[i].addEventListener("click", removeTask);
+    }
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-    const jokeButton = document.getElementById("joke-button");
-    if (!jokeButton) {
-        console.error("Button with ID 'joke-button' not found.");
+function addBtnClick(){
+    const textbox = document.getElementById("task-input");
+
+    const newTask = textbox.value;
+
+    if(newTask.trim() == ""){
         return;
     }
-    jokeButton.addEventListener("click", async function() {
+    addTask(newTask);
 
-            const jokeDisplay = document.getElementById("joke-display");
-            if (!jokeDisplay) {
-                console.error("Element with ID 'joke-display' not found.");
-                return;
-            }
-            jokeDisplay.textContent = "Loading joke...";
-            const joke = await getRandomJoke();
-            jokeDisplay.textContent = joke;
-    });
-});
+    textbox.value= "";
+    textbox.focus();
+}
+
+function addTask(taskText){
+    const li = document.createElement("li");
+    
+    li.innerHTML= '<span class="task-text">'+ taskText + '</span>' + '<button class="done-btn">&times;</button>';
+    
+    const ol = document.querySelector("#task-list");
+
+    ol.appendChild(li);
+
+    const buttons = document.querySelectorAll(".done-btn");
+    const lastButton = buttons[buttons.length - 1];
+
+    lastButton.addEventListener("click", removeTask);
+}
+function removeTask(event){
+    const li = event.target.parentNode;
+    const ol = li.parentNode;
+    ol.removeChild(li);
+}
